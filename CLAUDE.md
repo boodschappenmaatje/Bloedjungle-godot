@@ -27,3 +27,7 @@ Voor niet-3D-taken zijn deze regels niet onnodig van toepassing.
 
 ## Productrichting: Generals-achtige RTS met speelbare soldaat (vastgesteld 1 november 2026)
 Lees voor elke gameplay-/basis-/eenheden-/vijandtaak eerst [docs/GENERALS_PLAN.md](docs/GENERALS_PLAN.md): daar staan Dennis' gekozen onderdelen, prioriteiten, fasering (Generals-kern eerst), wat niet gekozen is en dat de huidige golven eruit gaan. Eén stap per keer, Draft PR, niet mergen of OTA publiceren zonder aparte goedkeuring. Wijzig het plan in dat document, niet hier.
+
+## Ponytail (codeerstijl, toegevoegd 1 december 2026)
+Ponytail (https://github.com/DietrichGebert/ponytail, MIT, commit ebd8654) staat standaard aan op niveau **full**, ook in cloudsessies waar de plugin niet laadt. Volg bij elke codeertaak de regels in [.claude/skills/ponytail/SKILL.md](.claude/skills/ponytail/SKILL.md). De skills `/ponytail [lite|full|ultra|off]`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain` en `/ponytail-help` staan in `.claude/skills/`. Uitzetten met "stop ponytail" of "normal mode".
+Bij strijd winnen de projectregels hierboven (Nederlands antwoorden, High Quality Showcase, Draft PR, geen merge/OTA zonder go): Ponytail schrapt nooit iets wat die regels of de gebruiker vragen.

@@ -2,7 +2,7 @@
 
 Vaste rollen ("bureaus") voor al het werk aan Bloedjungle. Doel: elke klus bij het goedkoopste model dat hem aankan, met korte vaste instructies, zodat agents minder hoeven te herlezen en minder credits verbruiken.
 
-Overzicht voor Dennis: het kantoor-scherm https://claude.ai/artifact/Shx4BedEZu4j2UVzJbrFTu (privé, alleen Dennis). Daar staat per bureau wie bezig is, waarmee, op welk model, en een link naar de thread.
+Overzicht voor Dennis: het kantoor-scherm https://claude.ai/artifact/Shx4BedEZu4j2UVzJbrFTu (privé, alleen Dennis). Daar staat bovenaan **Wacht op jou** (alleen wat Dennis' keuze of actie nodig heeft, met A/B-knoppen), daaronder de **testwachtrij** (gemergde versies die nog niet op zijn iPhone getest zijn), de **vaste rollen** en per bureau wie bezig is. Rollen en de twee nieuwe lijsten: zie [rollen.md](rollen.md).
 
 ## Bureaus
 
@@ -25,9 +25,9 @@ Overzicht voor Dennis: het kantoor-scherm https://claude.ai/artifact/Shx4BedEZu4
    - stad, kaart, terrein, rivier, dam, bomen plaatsen, builder -> **level**
    - fps, hapert, test, regressie, "werkt het?" -> **qa**
    - meerdere bureaus tegelijk, of 2x vastgelopen -> **architect** (eerst Dennis vragen: Opus kost meer)
-2. Producer start één thread per taak met in de opdracht: `Bureau: <rol>. Lees docs/kantoor/<rol>.md.` plus de taak en de relevante geheugenbestanden. Niet de hele geschiedenis meesturen.
+2. Producer start één thread per taak met in de opdracht: `Bureau: <bureau>. Rol: <Bouwer|Modelmaker|Tester|Reviewer|Opruimer>. Lees docs/kantoor/<bureau>.md en docs/kantoor/rollen.md.` plus de taak en de relevante geheugenbestanden. Niet de hele geschiedenis meesturen.
 3. Een taak die twee bureaus raakt: één eigenaar (het bureau met het meeste werk); het andere bureau levert via een korte vervolgthread.
-4. Elke thread werkt het kantoor-scherm bij bij start (`bezig`), bij wachten op Dennis (`wacht`) en bij afronding (`klaar`). Zie "Kantoor bijwerken" hieronder.
+4. Elke thread werkt het kantoor-scherm bij bij start (`bezig`), bij wachten op Dennis (`wacht`) en bij afronding (`klaar`), voor zowel zijn bureau als zijn rol. Moet Dennis kiezen, dan komt de vraag ook in `wachtopjou`; na een OTA komt de versie in `testwachtrij`. Zie "Kantoor bijwerken" hieronder.
 5. Na het werk: QA-check (goedkoop) vóór de Draft PR wordt gemeld, behalve bij pure documentwijzigingen.
 
 ## Spaarregels voor alle bureaus

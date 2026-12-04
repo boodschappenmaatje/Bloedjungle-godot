@@ -23,6 +23,11 @@ if [ ! -x "$BIN" ]; then
 fi
 ln -sf "$BIN" /usr/local/bin/godot
 
+# Eerste keer: assets importeren (ca. 4 min); daarna overgeslagen dankzij .godot/ (staat in .gitignore)
+if [ ! -d .godot/imported ]; then
+  timeout 900 godot --headless --path . --import >/dev/null 2>&1 || true
+fi
+
 # Elke sessie: pad voor tools/run_tests.sh
 if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
   echo "export GODOT=$BIN" >> "$CLAUDE_ENV_FILE"

@@ -1,0 +1,11 @@
+{
+  "_uitleg": "Gratis bronnen met animaties op een mensenskelet. De importer haalt deze zelf op als een animatie ontbreekt (optie --zoek). Alleen licenties die commercieel gebruik toestaan. LET OP: de URL's zijn bij het schrijven NIET getest (ontwikkelomgeving had geen toegang tot die repo's); de eerste echte run meldt of het gelukt is.",
+  "bronnen": [
+    {"id": "ual_gratis", "naam": "Quaternius Universal Animation Library (gratis versie)", "licentie": "CC0-1.0",
+     "zip": ["https://codeload.github.com/J-Ponzo/gltf-universal-animation-library/zip/refs/heads/main",
+             "https://codeload.github.com/J-Ponzo/gltf-universal-animation-library/zip/refs/heads/master"]},
+    {"id": "kinemiq", "naam": "Kinemiq free-game-animations (35 humanoide clips)", "licentie": "CC0-1.0",
+     "zip": ["https://codeload.github.com/Kinemiq/free-game-animations/zip/refs/heads/main",
+             "https://codeload.github.com/Kinemiq/free-game-animations/zip/refs/heads/master"]}
+  ]
+}

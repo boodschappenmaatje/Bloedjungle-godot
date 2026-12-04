@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloedjungle importer-viewer</title>
+<style>
+:root{color-scheme:dark;--bg:#14170f;--panel:#1f2417;--ink:#e8ecd8;--mut:#9aa586;--acc:#9bd04a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;display:flex;height:100vh;height:100dvh}
+#cv{flex:1;min-width:0;display:block}
+aside{width:290px;max-width:42vw;background:var(--panel);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+h1{font-size:15px;margin:0}small,#info{color:var(--mut);line-height:1.4}
+#clips{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input[type=range]{font:inherit}
+button{background:#2b3320;color:var(--ink);border:1px solid #3d482d;border-radius:6px;padding:8px 10px;cursor:pointer;min-height:36px}
+button.on{background:var(--acc);color:#14170f;border-color:var(--acc)}
+.rij{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:80px}
+@media(max-width:640px){body{flex-direction:column}aside{width:100%;max-width:none;max-height:46vh}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<aside>
+<h1 id="titel">Model laden…</h1>
+<div id="info"></div>
+<div class="rij"><button id="pp">Pauze</button><button id="rs">Opnieuw</button><select id="sp"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="rij"><input id="tl" type="range" min="0" max="1000" value="0"><span id="tt"></span></div>
+<div class="rij"><button id="cam1" class="on">360° draaien</button><button id="cam2">Gamecamera</button><button id="rig">Skelet</button></div>
+<div id="clips"></div>
+<small>Echte animaties uit het GLB-bestand. Gamecamera = 58° kijkhoek van boven, zoals het spel. Geen iPhone-fps gemeten.</small>
+</aside>
+<script type="module" src="viewer_app.js"></script>
+</body></html>

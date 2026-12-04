@@ -1,0 +1,17 @@
+{
+  "_uitleg": "Lokale animatiebronnen. Paden zijn relatief aan de repo-root (of aan BLOEDJUNGLE_PRIVAAT voor de privé-repo). Elke GLB mag clips op een mensenskelet bevatten.",
+  "glb": [
+    {"id": "vq2_acties",  "pad": "assets/acties.glb",           "licentie": "eigen"},
+    {"id": "vq2_soldaat", "pad": "assets/soldaat_vq2.glb",      "licentie": "eigen"},
+    {"id": "vq2_nv",      "pad": "assets/nv_bewegingen.glb",    "licentie": "eigen (NVIDIA MotionBricks, Open Model Agreement)"},
+    {"id": "vq2_klimmen", "pad": "assets/klimmen.glb",          "licentie": "eigen"},
+    {"id": "vq2_zitten",  "pad": "assets/zitten.glb",           "licentie": "eigen"},
+    {"id": "meshyapi",    "glob": "bron/meshy_speler_animaties/bronnen/[A-G]_*.glb", "licentie": "Meshy (Dennis' account)"},
+    {"id": "ual",         "pad": "privaat:assets/ual/ual1.glb", "licentie": "CC0 Quaternius"},
+    {"id": "bieb",        "glob": "tools/modelimporter/bibliotheek/**/*.glb", "licentie": "zie tools/modelimporter/bibliotheek/BRONNEN.md"}
+  ],
+  "fbx": [
+    {"id": "mixamo", "glob": "tools/modelimporter/bibliotheek/mixamo/anim_*.fbx", "licentie": "Mixamo (Adobe, gratis voor games)"},
+    {"id": "mixamo", "glob": "privaat:bron/mixamo/anim_*.fbx", "licentie": "Mixamo (Adobe, gratis voor games)"}
+  ]
+}

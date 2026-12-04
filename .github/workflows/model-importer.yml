@@ -1,0 +1,59 @@
+name: Model importer (Windows)
+
+# Bouwt het Windows-programma "Bloedjungle Model Importer" (.exe) en draait de tests.
+# Handmatig starten kan ook (Actions > Model importer (Windows) > Run workflow); het zip staat dan onder "Artifacts".
+# Raakt de game, de OTA-updates en main niet.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/modelimporter/**"
+      - ".github/workflows/model-importer.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy scipy pillow
+      - name: Tests (skelet, retarget, eigen animaties, viewer-bestanden)
+        run: python3 -I tools/modelimporter/test_importer.py
+
+  exe:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy scipy pyinstaller
+      - name: Animatiepakket (alleen bronnen uit deze repo)
+        run: python tools/modelimporter/maak_pakket.py
+      - name: .exe bouwen
+        shell: bash
+        working-directory: tools/modelimporter
+        run: |
+          pyinstaller --noconfirm --onedir --noconsole --name BloedjungleModelImporter --paths . \
+            --add-data "ui.html;." --add-data "viewer/viewer.html;viewer" --add-data "viewer/viewer_app.js;viewer" \
+            --add-data "bronnen.json;." --add-data "vrije_bronnen.json;." --add-data "pakket;pakket" \
+            --exclude-module tkinter --exclude-module bpy --exclude-module matplotlib programma.py
+      - name: Controle dat de .exe start en het venster-API antwoordt
+        shell: pwsh
+        working-directory: tools/modelimporter/dist/BloedjungleModelImporter
+        run: |
+          $p = Start-Process -FilePath .\BloedjungleModelImporter.exe -ArgumentList "--geen-venster","--poort","8791" -PassThru
+          Start-Sleep -Seconds 8
+          $r = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8791/api/wensen
+          Write-Host "API status" $r.StatusCode
+          if ($r.StatusCode -ne 200) { exit 1 }
+          Stop-Process -Id $p.Id -Force
+      - name: Zip maken
+        shell: pwsh
+        run: Compress-Archive -Path tools/modelimporter/dist/BloedjungleModelImporter -DestinationPath BloedjungleModelImporter-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BloedjungleModelImporter-Windows
+          path: BloedjungleModelImporter-Windows.zip
+          retention-days: 30

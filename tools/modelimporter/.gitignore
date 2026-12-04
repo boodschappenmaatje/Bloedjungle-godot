@@ -1,0 +1,7 @@
+.cache/
+bibliotheek/*/
+pakket/
+viewer/node_modules/
+__pycache__/
+dist/
+build/

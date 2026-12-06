@@ -90,9 +90,9 @@ func _process(_d: float) -> bool:
 		for v in g.barrels:
 			if is_instance_valid(v):
 				for wb in g.buildings:
-					if wb.kind == "kampmuur" and g.builds.footprint_contains("kampmuur", wb.at, float(wb.yaw), v.global_position, 0.0):
+					if wb.kind == "kampmuur" and g.builds.footprint_contains("kampmuur", wb.at, float(wb.yaw), v.global_position, 0.8):
 						vat_onder_muur += 1
-		_check("een explosief vat in de weg is weggehaald (geen vat onder een muurstuk)", vat_onder_muur == 0)
+		_check("een explosief vat in de weg is weggehaald (geen vat binnen 0,8 m van een muurstuk)", vat_onder_muur == 0)
 		_check("nog geen complete omheining: de laatste zijde ontbreekt", K.enclosed() == false and g.free_wall == true)
 		var plan2: Dictionary = K.plan(path)
 		var bestaand := 0

@@ -2,6 +2,17 @@
 
 Vaste, grotendeels automatische route om een Meshy-`.glb` (miljoenen driehoeken, 1 materiaal, versnipperde UV) zonder zichtbaar kwaliteitsverlies in Bloedjungle te krijgen. Afgesproken met Dennis op 15 november 2026. Volgt [docs/ASSET_QUALITY_STANDARD.md](../../docs/ASSET_QUALITY_STANDARD.md) en de Meshy-lessen (decimeren laat de Meshy-textuur schuiven, dus: nieuwe UV + hoog naar laag bakken).
 
+## Startprogramma (zonder Claude, zonder tokens)
+
+Dennis kan de straat zelf draaien: sleep een Meshy-download (`.zip`, `.glb` of een map) op `Importstraat.command` (macOS) of `Importstraat.bat` (Windows), of draai:
+
+```
+python3 tools/importstraat/start.py <zip/glb/map> [--type gebouw|plant|voertuig|prop] [--maat h8] [--naam naam] [--tris N] [--tex N]
+```
+
+Het programma pakt een zip veilig uit, kiest type en maat (bestandsnaam of een vraag), draait `straat.py` en `rapport.py`, opent het rapport en vraagt "Mooi?". Bij ja volgt `keur_goed.py`, en op verzoek (`--pr` of de vraag) een branch, commit en **Draft PR** (nooit mergen of OTA). Blender: `pip install bpy` of een geïnstalleerde Blender (of `IMPORTSTRAAT_BLENDER=<pad>`). Uitvoer in `import_uit/` (staat in `.gitignore`). `--droog` toont alleen de stappen. Meshy moet als **GLB** worden gedownload; FBX/OBJ leest de straat niet.
+Test zonder Blender: `python3 tools/importstraat/test_start.py`. De volledige straat met Blender is op deze machine **NIET GETEST** (geen Blender in de cloud-container); eerste echte proef: op de iMac.
+
 ## Werkwijze
 
 1. **Aanleveren.** Dennis zet het `.glb` in de Drive-map `import/` (map gedeeld met "iedereen met de link", anders kan de cloud het niet downloaden). De bestandsnaam zegt het type en eventueel de maat:

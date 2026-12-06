@@ -31,7 +31,7 @@ var actief: Dictionary = {}  # de geladen patch: {versie, bestand, sha256, groot
 var patch_geladen := false
 var teruggedraaid_reden := ""  # niet leeg als de patch bij de start is afgekeurd of teruggedraaid
 var manifest: Dictionary = {}  # het laatst opgehaalde manifest
-var status := "geen_token"  # geen_token, bezig, actueel, beschikbaar, app_te_oud, geen_bouwinfo, fout, gedownload
+var status := "actueel"  # actueel, bezig, actueel, beschikbaar, app_te_oud, geen_bouwinfo, fout, gedownload
 var status_tekst := ""
 var voortgang := 0.0
 var herstart_nodig := false
@@ -61,8 +61,8 @@ func opstarten() -> void:
 func _ready() -> void:
 	# stabiel genoeg gedraaid: de teller voor "niet goed opgestart" gaat terug naar nul
 	get_tree().create_timer(STABIEL_NA).timeout.connect(markeer_stabiel)
-	# één keer per start, na het laden van het menu, stil kijken of er iets nieuws is (alleen als er een token is)
-	if token() != "" and app_base != "dev":
+	# één keer per start, na het laden van het menu, stil kijken of er iets nieuws is (de repository is publiek: geen token nodig)
+	if app_base != "dev" and api_basis == "https://api.github.com":
 		get_tree().create_timer(4.0).timeout.connect(func(): controleer(true))
 
 
@@ -192,9 +192,6 @@ func _zet_status_na_start() -> void:
 	if app_base == "dev":
 		status = "geen_bouwinfo"
 		status_tekst = "Dit is een ontwikkelbuild (geen bouwinfo): updates staan uit."
-	elif token() == "":
-		status = "geen_token"
-		status_tekst = "Vul een toegangstoken in om updates te kunnen ophalen."
 	else:
 		status = "actueel"
 		status_tekst = "Nog niet gecontroleerd."
@@ -240,9 +237,13 @@ func beoordeel(m: Dictionary) -> String:
 
 # ------------------------------------------------------------------ GitHub (alleen-lezen token)
 
+var _anoniem := false  # het opgeslagen token is geweigerd (verlopen/ingetrokken): voortaan zonder token proberen
+
+
 func _headers(accept: String, met_token := true) -> PackedStringArray:
 	var h := PackedStringArray(["Accept: " + accept, "User-Agent: Bloedjungle-app", "X-GitHub-Api-Version: 2022-11-28"])
-	if met_token:
+	# Zonder token (of nadat GitHub het token weigerde) anoniem: de repository is publiek, een ongeldig token geeft juist 401.
+	if met_token and not _anoniem and token() != "":
 		h.append("Authorization: Bearer " + token())
 	return h
 
@@ -351,14 +352,16 @@ func controleer(stil := false) -> void:
 	if app_base == "dev":
 		_zet("geen_bouwinfo", "Dit is een ontwikkelbuild (geen bouwinfo): updates staan uit.")
 		return
-	if token() == "":
-		_zet("geen_token", "Vul een toegangstoken in om updates te kunnen ophalen.")
-		return
 	_zet("bezig", "Controleren op updates…")
+	_anoniem = false
 	var rel: Dictionary = await _vraag("%s/repos/%s/releases/tags/%s" % [api_basis, REPO, RELEASE_TAG], _headers("application/vnd.github+json"))
+	if token() != "" and int(rel.get("code", -1)) in [401, 403, 404]:
+		# verlopen of ingetrokken token: opnieuw zonder token (werkt voor de publieke repository)
+		_anoniem = true
+		rel = await _vraag("%s/repos/%s/releases/tags/%s" % [api_basis, REPO, RELEASE_TAG], _headers("application/vnd.github+json"))
 	if int(rel.get("code", -1)) != 200:
 		var c := int(rel.get("code", -1))
-		var uitleg := "geen verbinding" if c <= 0 else ("het token is ongeldig of mist rechten (%d)" % c if c in [401, 403, 404] else "GitHub antwoordde %d" % c)
+		var uitleg := "geen verbinding" if c <= 0 else ("GitHub weigerde de toegang (%d)" % c if c in [401, 403, 404] else "GitHub antwoordde %d" % c)
 		_zet("fout" if not stil else "actueel", "Updates controleren mislukt: " + uitleg + ".")
 		return
 	var r: Variant = JSON.parse_string((rel.body as PackedByteArray).get_string_from_utf8())

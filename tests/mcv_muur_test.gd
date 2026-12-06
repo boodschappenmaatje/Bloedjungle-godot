@@ -74,6 +74,12 @@ func _process(_d: float) -> bool:
 		var river_edge = K.edge_key(Vector2i(0, -26), Vector2i(1, -26))
 		_check("een muur in de rivier kan niet", not g.builds.placement_status("kampmuur", K.edge_center(river_edge), K.edge_yaw(river_edge)).valid)
 		_check("eerste stuk kost niets", K.next_cost() == 0 and g.builds.cost_of("kampmuur") == 0)
+	if frames == 22:
+		# explosieve vaten staan op vaste (maar door het bomenrooster verschuivende) plekken en houden een muurstuk tegen: weghalen
+		for b in g.barrels.duplicate():
+			if is_instance_valid(b):
+				b.free()
+		g.barrels.clear()
 	if frames == 24:
 		# drie zijden van een omheining rond het hoofdkwartier (40, 40): rooster (7,7)..(17,17) = x 24,5..59,5
 		var pts0: int = g.points

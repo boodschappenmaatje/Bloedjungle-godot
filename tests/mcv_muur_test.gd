@@ -86,6 +86,13 @@ func _process(_d: float) -> bool:
 		var r: Dictionary = K.build(path)
 		_check("drie zijden gebouwd (%s)" % str(r), int(r.built) == 30 and int(r.skipped) == 0 and int(r.poor) == 0)
 		_check("het kostte niets", g.points == pts0 and g.build_credit == cr0)
+		var vat_onder_muur := 0
+		for v in g.barrels:
+			if is_instance_valid(v):
+				for wb in g.buildings:
+					if wb.kind == "kampmuur" and g.builds.footprint_contains("kampmuur", wb.at, float(wb.yaw), v.global_position, 0.8):
+						vat_onder_muur += 1
+		_check("een explosief vat in de weg is weggehaald (geen vat binnen 0,8 m van een muurstuk)", vat_onder_muur == 0)
 		_check("nog geen complete omheining: de laatste zijde ontbreekt", K.enclosed() == false and g.free_wall == true)
 		var plan2: Dictionary = K.plan(path)
 		var bestaand := 0

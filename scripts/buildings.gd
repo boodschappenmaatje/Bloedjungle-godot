@@ -323,6 +323,34 @@ func _overlap_message(collider: Object) -> String:
 	return "Beschermd object overlapt"
 
 
+## Ligt dit punt onder het grondvlak van dit gebouw (of muurstuk), met wat marge? Voor vaten die een bouwplek in de weg staan.
+static func footprint_contains(kind: String, at: Vector3, yaw: float, p: Vector3, margin: float) -> bool:
+	if not DEFS.has(kind):
+		return false
+	var sz: Vector3 = DEFS[kind].size
+	var local := Basis(Vector3.UP, yaw).inverse() * (p - at)
+	return absf(local.x) <= sz.x * 0.5 + margin and absf(local.z) <= sz.z * 0.5 + margin
+
+
+## Vaten onder een nieuw gebouw of muurstuk worden stilletjes weggehaald (geen explosie): ze mogen een bouwplek niet tegenhouden.
+static func ruim_vaten(kind: String, at: Vector3, yaw: float) -> int:
+	var n := 0
+	for v in Game.barrels.duplicate():
+		if is_instance_valid(v) and footprint_contains(kind, at, yaw, v.global_position, 0.8):
+			Game.barrels.erase(v)
+			v.queue_free()
+			n += 1
+	return n
+
+
+## Staat een vatplek onder een bestaand gebouw of muurstuk? Dan komt daar geen vat terug (Barrel.populate).
+static func plek_bebouwd(p: Vector3) -> bool:
+	for b in Game.buildings:
+		if footprint_contains(String(b.kind), b.at, float(b.yaw), p, 1.5):
+			return true
+	return false
+
+
 func _first_protected_overlap(query: PhysicsShapeQueryParameters3D) -> Object:
 	var space := get_world_3d().direct_space_state
 	var excluded := query.exclude.duplicate()
@@ -338,6 +366,12 @@ func _first_protected_overlap(query: PhysicsShapeQueryParameters3D) -> Object:
 				var truck_rid: RID = hit.get("rid", RID())
 				if truck_rid.is_valid() and not excluded.has(truck_rid):
 					excluded.append(truck_rid)
+					found_clearable = true
+				continue
+			if collider is Barrel:   # een explosief vat houdt geen gebouw tegen: het wordt bij het bouwen weggehaald (ruim_vaten)
+				var vat_rid: RID = hit.get("rid", RID())
+				if vat_rid.is_valid() and not excluded.has(vat_rid):
+					excluded.append(vat_rid)
 					found_clearable = true
 				continue
 			if Foliage.collider_is_clearable(collider):
@@ -490,6 +524,7 @@ func place(kind: String, at: Vector3, yaw: float, with_time := false, free := fa
 	if node == null:
 		node = make_node(kind)
 	at.y = Data.ground_y(at.x, at.z)
+	ruim_vaten(kind, at, yaw)
 	node.position = at
 	node.rotation.y = yaw
 	add_child(node)

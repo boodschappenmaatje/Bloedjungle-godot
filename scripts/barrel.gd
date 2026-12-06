@@ -39,6 +39,8 @@ static func populate(root: Node3D) -> void:
 		if not Game.barrels.has(n):
 			n.queue_free()  # restanten van een vorig spel
 	for p in _spots:
+		if Buildings.plek_bebouwd(p):
+			continue  # een muur of gebouw staat er nu: daar komt geen vat terug
 		var taken := false
 		for b in Game.barrels:
 			if is_instance_valid(b) and b.spot == p:

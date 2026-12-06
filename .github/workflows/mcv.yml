@@ -168,7 +168,7 @@ jobs:
           timeout 200 "$GODOT" --headless --path . --script tests/mcv_toren_test.gd --fixed-fps 60 2>&1 | tee "$RUNNER_TEMP/mcv7.log"
           grep -Fq "klaar, fouten: 0" "$RUNNER_TEMP/mcv7.log"
           if grep -Eq 'SCRIPT ERROR:|Parse Error:|^FOUT' "$RUNNER_TEMP/mcv7.log"; then exit 1; fi
-      - name: Voorraadsysteem: rit, wrak, paneel
+      - name: "Voorraadsysteem: rit, wrak, paneel"
         shell: bash
         run: |
           set -euo pipefail

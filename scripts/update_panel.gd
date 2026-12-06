@@ -91,7 +91,7 @@ func _ready() -> void:
 	_balk.custom_minimum_size.y = 9
 	_balk.visible = false
 	v.add_child(_balk)
-	var hint := UI.label("Toegangstoken (GitHub, alleen-lezen, alleen deze repository). Wordt alleen op dit toestel bewaard.", UI.body(600, 0), 13, UI.INK_DIM)
+	var hint := UI.label("Toegangstoken: niet nodig (de repository is publiek). Alleen invullen als GitHub updates weigert. Blijft alleen op dit toestel.", UI.body(600, 0), 13, UI.INK_DIM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(hint)
 	var token_row := HBoxContainer.new()

@@ -74,12 +74,6 @@ func _process(_d: float) -> bool:
 		var river_edge = K.edge_key(Vector2i(0, -26), Vector2i(1, -26))
 		_check("een muur in de rivier kan niet", not g.builds.placement_status("kampmuur", K.edge_center(river_edge), K.edge_yaw(river_edge)).valid)
 		_check("eerste stuk kost niets", K.next_cost() == 0 and g.builds.cost_of("kampmuur") == 0)
-	if frames == 22:
-		# explosieve vaten staan op vaste (maar door het bomenrooster verschuivende) plekken en houden een muurstuk tegen: weghalen
-		for b in g.barrels.duplicate():
-			if is_instance_valid(b):
-				b.free()
-		g.barrels.clear()
 	if frames == 24:
 		# drie zijden van een omheining rond het hoofdkwartier (40, 40): rooster (7,7)..(17,17) = x 24,5..59,5
 		var pts0: int = g.points
@@ -92,6 +86,13 @@ func _process(_d: float) -> bool:
 		var r: Dictionary = K.build(path)
 		_check("drie zijden gebouwd (%s)" % str(r), int(r.built) == 30 and int(r.skipped) == 0 and int(r.poor) == 0)
 		_check("het kostte niets", g.points == pts0 and g.build_credit == cr0)
+		var vat_onder_muur := 0
+		for v in g.barrels:
+			if is_instance_valid(v):
+				for wb in g.buildings:
+					if wb.kind == "kampmuur" and Buildings.footprint_contains("kampmuur", wb.at, float(wb.yaw), v.global_position, 0.0):
+						vat_onder_muur += 1
+		_check("een explosief vat in de weg is weggehaald (geen vat onder een muurstuk)", vat_onder_muur == 0)
 		_check("nog geen complete omheining: de laatste zijde ontbreekt", K.enclosed() == false and g.free_wall == true)
 		var plan2: Dictionary = K.plan(path)
 		var bestaand := 0

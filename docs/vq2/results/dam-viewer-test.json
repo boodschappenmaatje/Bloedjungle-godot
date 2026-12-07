@@ -1,0 +1,25 @@
+{
+ "stats": {
+  "dam": "Dam: 109.341 driehoeken · 105 meshes · 8 materialen · texturen 4096×4096, 2048×2048 (Meshy-dam 4K gebakken, sluisdeur 2K, beton en staal 4K). Bron: Dennis' Meshy-dam 2.403.118 en sluisdeur 898.670 driehoeken, via tools/importstraat. Geen iPhone-FPS gemeten."
+ },
+ "browser": "Chromium headless, software WebGL; geen fysieke Safari/iPhone-test",
+ "errors": [],
+ "clips": [
+  "Kraken",
+  "Breken"
+ ],
+ "blok": {
+  "rust": [
+   -2.135840654373169,
+   8.61694049835205,
+   -0.9366001486778259
+  ],
+  "gebroken": [
+   -2.3038854598999023,
+   0.9000000953674316,
+   4.979745388031006
+  ]
+ },
+ "kraak": 1,
+ "ok": true
+}

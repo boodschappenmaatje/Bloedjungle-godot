@@ -91,7 +91,7 @@ func _ready() -> void:
 	_balk.custom_minimum_size.y = 9
 	_balk.visible = false
 	v.add_child(_balk)
-	var hint := UI.label("Toegangstoken (GitHub, alleen-lezen, alleen deze repository). Wordt alleen op dit toestel bewaard.", UI.body(600, 0), 13, UI.INK_DIM)
+	var hint := UI.label("Toegangstoken: niet nodig (de repository is publiek). Alleen invullen als GitHub updates weigert. Blijft alleen op dit toestel.", UI.body(600, 0), 13, UI.INK_DIM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(hint)
 	var token_row := HBoxContainer.new()
@@ -153,11 +153,13 @@ static func stukken_nodig(m: Dictionary, actief: Dictionary, keten: Dictionary) 
 
 
 ## Hoeveel van de zware stukken die we al hebben kloppen (zelfde volgorde en SHA-256 als in het manifest)?
+## Alleen het kloppende begin blijft; wijkt een stuk af (bijv. het laatste na een dubbele OTA-run), dan vervangen we dat stuk en wat erna komt,
+## niet de hele keten.
 static func behouden(zwaar: Array, heb: Array) -> int:
 	var n := 0
 	while n < heb.size() and n < zwaar.size() and str(heb[n].get("sha256", "")) == str((zwaar[n] as Dictionary).get("sha256", "x")):
 		n += 1
-	return n if n == heb.size() else 0
+	return n
 
 
 func _lees(naam: String) -> Dictionary:

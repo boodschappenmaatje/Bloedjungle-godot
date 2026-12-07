@@ -7,3 +7,6 @@
 !assets/airfield_hq_v23/**/*.jpg.import
 !assets/airfield_hq_v23/tower/*_1k.png.import
 __pycache__/
+
+# Importstraat-uitvoer (start.py)
+/import_uit/
